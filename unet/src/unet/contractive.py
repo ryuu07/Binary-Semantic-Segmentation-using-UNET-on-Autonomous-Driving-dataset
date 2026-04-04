@@ -1,5 +1,5 @@
 import torch
-import torch as nn
+import torch.nn as nn
 
 
 __all__ = ["ContractiveBlock"]
@@ -10,14 +10,14 @@ class ContractiveBlock(nn.Module):
         super().__init__()
 
         self.conv = nn.Sequential(
-            nn.conv2d(
+            nn.Conv2d(
                 in_channels,
                 n_filters,
                 kernel_size,
                 padding = "same",
             ),
             nn.ReLU(),
-            nn.conv2d(
+            nn.Conv2d(
                 n_filters,
                 n_filters,
                 kernel_size,

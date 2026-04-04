@@ -11,7 +11,7 @@ class inference():
         super().__init__()
         self.device = device
         self.model = UNet(n_classes=1).to(self.device)
-        self.model.load_state_dict(torch.load(model_path))
+        self.model.load_state_dict(torch.load(model_path, weights_only=True))
         self.model.eval()
         
     def predict(self,image_path):
